@@ -13,7 +13,7 @@ The easiest way to develop for WPISuite is to use Eclipse. You can run Eclipse o
 
 # <a id='s1' />Requirements
 * [Sun JDK 7](http://www.oracle.com/technetwork/java/javase/downloads/java-se-jdk-7-download-432154.html)
-* [Eclipse IDE for Java Developers](http://www.eclipse.org/downloads/) with the following plugins:
+* Either the [Eclipse IDE for Java EE Developers] (http://eclipse.org/downloads/) or [Eclipse IDE for Java Developers](http://www.eclipse.org/downloads/) with the following plugins:
   * Eclipse Java EE Developer Tools
   * Eclipse Java Web Developer Tools
   * JST Server Adapters
@@ -39,7 +39,7 @@ The easiest way to develop for WPISuite is to use Eclipse. You can run Eclipse o
      * At this point you should restart your computer. Then open a command prompt window and verify that running the command `java -version` indicates you are running the version of Java that was just installed.
 
 # <a id='s3' />Install Eclipse and Eclipse Plugins
-1. Install Eclipse using the link provided above. Choose the version for Java Developers.
+1. Install Eclipse using the link provided above. If you install the Eclipse IDE for Java EE Developers you should have everything you need and can skip the steps that follow. However, if you choose the version for Java Developers, you need to complete the installation by installing the appropriate plugins. Using this option, you have a version of Eclipse with a slightly smaller memory footprint. We recommend using the Eclipse IDE for Java EE Developers.
 2. Once you run Eclipse, it will ask you to choose a workspace location, choose an empty folder on your computer and click OK.
 3. Open the Eclipse **_Help Menu_** and click **_Install New Software_**.
 4. In the **_Work With_** drop-down select the update site for your version of Eclipse.
