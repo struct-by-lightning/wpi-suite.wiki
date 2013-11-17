@@ -19,7 +19,7 @@ Within the module's /models/ folder, create new class for your Model that implem
 Within the the module's /entityManager/ folder, create an implementation of the _edu.wpi.cs.wpisuitetng.modules.core.EntityManager<T, C>_ interface for the Model. The generic fields for the EntityManager<T, C> correspond to the following: (T) Model Class, (C) Datatype of the Model's unique identifier field.
 
 ### 3. **Server (Core Module)**: Register Model's EntityManager with the ManagerLayer
-Data manipulation of the Model class is handled through the EntityManager package. Currently, the EntityManager keeps track of Models using the ManagerLayer map in _edu.wpi.cs.wpisuitetng.modules.core.ManagerLayer_. 
+Data manipulation of the Model class is handled through the EntityManager package. Currently, the EntityManager keeps track of Models using the ManagerLayer map in _edu.wpi.cs.wpisuitetng.ManagerLayer_. 
 
 ### 3. **Client**: Create API Adapter for the Model
 The API serves the Model classes as JSON strings [format defined in Model.toJSON()]. The client implementation will need to provide an API Adapter for these JSON strings. No standard as of now (10/29/12)
