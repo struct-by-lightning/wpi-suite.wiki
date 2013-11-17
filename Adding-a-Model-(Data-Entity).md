@@ -21,5 +21,5 @@ Within the the module's /entityManager/ folder, create an implementation of the 
 ### 3. **Server (Core Module)**: Register Model's EntityManager with the ManagerLayer
 Data manipulation of the Model class is handled through the EntityManager package. Currently, the EntityManager keeps track of Models using the ManagerLayer map in _edu.wpi.cs.wpisuitetng.ManagerLayer_. 
 
-### 3. **Client**: Create API Adapter for the Model
+### 4. **Client**: Create API Adapter for the Model
 The API serves the Model classes as JSON strings [format defined in Model.toJSON()]. The client implementation will need to provide an API Adapter for these JSON strings. No standard as of now (10/29/12)
