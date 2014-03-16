@@ -51,9 +51,7 @@ put content here
 put content here
 
 ### <a id='database' />Database
-There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java).
-
-[DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into Entity Managers upon initialization of the Core.
+There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java). [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into Entity Managers upon initialization of the Core.
 
 Known Issues:
 * The database is not configured to work with large objects like image files. 
