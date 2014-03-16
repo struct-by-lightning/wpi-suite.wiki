@@ -23,6 +23,10 @@ The diagram above shows the main components of the WPI Suite system. These compo
   * [Entity Managers](#entity_managers)
   * [Database (currently db4o)](#database)
 
+The following items represent data passed around WPI Suite:
+*  [Model](#models)
+*  [Exceptions](#exceptions)
+
 ## <a name='desktop_client' />Desktop Swing Client
 The desktop client is implemented in Java. It consists of a library that is used to generate, send, and manage HTTP requests/responses and sessions as well as a Swing-based application that dynamically loads and displays the client-side GUIs for each WPI Suite module.
 
@@ -46,20 +50,44 @@ The Manager Layer works for the Core Servlet by performing requested operations 
 
 
 ### <a name='session_manager' />Session
-A [Session](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/Session.java) object contains important information about a particular query. The most useful things are references to the User whose Session it is and what Project is being worked on. This information is maintained by the WPI Suite Core and made available only to the EntityManager every time it has to handle a request. 
+A [Session](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/Session.java) object contains important information about a particular query. The most useful things are references to the User whose Session it is and what Project is being worked on. This information is maintained by the WPI Suite Core and made available only to the [Entity Managers](#entity_managers) every time they have to handle a request. 
 
 ### <a name='entity_managers' />Entity Managers
-Entity Managers are located on the server side of WPI Suite and handle interactions with the database. Entity Managers are the highest level of the Core that have to be implemented for any new modules. The Core automatically routes network requests to the appropriate methods in the Entity Manager and sends the values returned back to the client. See [[Networking with janeway]] for a mapping of network requests to Entity Manager methods.
+Entity Managers are located on the server side of WPI Suite and handle interactions with the database. Entity Managers are the only level of the Core that have to be implemented for any new modules. The Core automatically routes network requests to the appropriate methods in the Entity Manager and sends the values returned back to the client. See [[Networking with janeway]] for a mapping of network requests to Entity Manager methods.
 
 The method headers are located in the [EntityManager interface](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/EntityManager.java), most of which must be implemented by all Entity Managers. Basic examples of Entity Managers include: [Defect Manager] (https://github.com/WPI-Suite/wpi-suite/blob/dev/DefectTracker/src/edu/wpi/cs/wpisuitetng/modules/defecttracker/entitymanagers/DefectManager.java) and [PostBoardEntityManager](https://github.com/WPI-Suite/wpi-suite/blob/dev/PostBoard/src/edu/wpi/cs/wpisuitetng/modules/postboard/model/PostBoardEntityManager.java)
 
 For implementing new Entity Managers, there is an [AbstractEntityManager](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/AbstractEntityManager.java) to start with. The [[Advanced-API]] page explains the usage of the available advanced methods from the Entity Manager interface.
 
 ### <a name='database' />Database
-There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java). [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into Entity Managers upon initialization of the Core.
+There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java). [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into [Entity Managers](#entity_managers) upon initialization of the Core.
 
 **Known Issues:**
 * The database is not configured to work with large objects like image files. 
 * The database must be configured to work with certain Java objects, like Calendar or GregorianCalendar, that don't get serialized properly. The following line must be added to the database constructor. For [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java), it is the getDataStore() function that must be modified. 
 `			config.common().objectClass(YOUR_CLASS_HERE.class).callConstructor(true);
 `
+
+### <a name='models' />Models
+Models are special objects that have been prepared for storage in the the WPI Suite [Database](#database). Their purpose is to hold real data and represent singular things. For example, a Note Model would be made so that every Note object would hold only one note. The [Model interface](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/Model.java) describes all of the methods necessary for a Model to work with the WPI Suite Core. [AbstractModel](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/AbstractModel.java) has a few methods required to be able to be saved to the database already implemented. Example Models include the [Project class](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/core/models/Project.java) or the [PostBoardModel](https://github.com/WPI-Suite/wpi-suite/blob/dev/PostBoard/src/edu/wpi/cs/wpisuitetng/modules/postboard/model/PostBoardModel.java).
+
+The following two methods are not currently used by the WPI Suite Core. One use could be to have the save method use a SaveModelController to send a message to the database to make the save.
+`public void save();
+ public void delete();`	
+
+
+
+### <a name='exceptions' />Exceptions
+All of the available exceptions can be seen [here](https://github.com/WPI-Suite/wpi-suite/tree/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/exceptions) and are listed below:
+
+* AuthenticationException: Thrown for Authentication errors in the login system
+* BadRequestException: Thrown when json is malformed.
+* ConflictException: Thrown when attempting to store an object already in the database
+* DatabaseException: Thrown for database errors.
+* ForbiddenException: Thrown when a forbidden action is attempted.
+* NotFoundException: Thrown when an item is not found in the database.
+* NotImplementedException: Thrown when an unimplemented method is called. 
+* SerializationException: Thrown for serialization errors in Models and EntityManagers.
+* SessionException:  Thrown for issues in the Sessions system.
+* UnauthorizedException: Thrown when attempting an action not allowed for that user's permission level
+* WPISuiteException:  Base WPI Suite Exception class. 
