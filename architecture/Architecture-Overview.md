@@ -44,8 +44,8 @@ put content here
 ### <a id='manager_layer' />Manager Layer
 put content here
 
-### <a id='session_manager' />Session Manager
-put content here
+### <a id='session_manager' />Session
+A [Session](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/Session.java) object contains important information about a particular query. The most useful things are references to the User whose Session it is and what Project is being worked on. This information is maintained by the WPI Suite Core and made available only to the EntityManager every time it has to handle a request. 
 
 ### <a id='entity_managers' />Entity Managers
 put content here
