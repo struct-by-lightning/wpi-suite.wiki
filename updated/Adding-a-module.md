@@ -10,4 +10,4 @@ A module must provide a class that implements the IJanewayModule interface. This
 
 The tabs are of type JanewayTabModel. A JanewayTabModel provides the name of the tab, an icon, a JComponent (probably a JPanel) that represents the main body of the tab, and a JComponent that holds the toolbar contents for that tab.
 
-For an example module, you can look either at the DummyModule.java file (located in edu.wpi.cs.wpisuitetng.janeway) or for a more complex example, the DefectTracker module. The DummyModule.java is an entire module contained in one file, so it is a simple place to start. You can also follow the [[Step by Step Guide to Creating a Module]].
+For an example module, you can look either the [DummyModule](https://github.com/WPI-Suite/wpi-suite/blob/dev/Janeway/src/edu/wpi/cs/wpisuitetng/janeway/modules/DummyModule.java) file or for a more complex example, the [DefectTracker module](https://github.com/WPI-Suite/wpi-suite/tree/dev/DefectTracker). The DummyModule is an entire module contained in one file, so it is a simple place to start. You can also follow the [[Step by Step Guide to Creating a Module]].
