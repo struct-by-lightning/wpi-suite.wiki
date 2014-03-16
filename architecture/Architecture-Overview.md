@@ -48,10 +48,16 @@ put content here
 A [Session](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/Session.java) object contains important information about a particular query. The most useful things are references to the User whose Session it is and what Project is being worked on. This information is maintained by the WPI Suite Core and made available only to the EntityManager every time it has to handle a request. 
 
 ### <a id='entity_managers' />Entity Managers
-put content here
+Entity Managers are located on the server side of WPI Suite and handle interactions with the database. The Core automatically routes network requests to the appropriate methods in the Entity Manager and sends the values returned back to the client. See [[Networking with janeway]] for a mapping of network requests to Entity Manager methods.
+
+The method headers are located in the [EntityManager interface](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/EntityManager.java), most of which must be implemented by all Entity Managers. Basic examples of Entity Managers include: [Defect Manager] (https://github.com/WPI-Suite/wpi-suite/blob/dev/DefectTracker/src/edu/wpi/cs/wpisuitetng/modules/defecttracker/entitymanagers/DefectManager.java) and [PostBoardEntityManager](https://github.com/WPI-Suite/wpi-suite/blob/dev/PostBoard/src/edu/wpi/cs/wpisuitetng/modules/postboard/model/PostBoardEntityManager.java)
+
 
 ### <a id='database' />Database
 There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java). [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into Entity Managers upon initialization of the Core.
 
-Known Issues:
+**Known Issues:**
 * The database is not configured to work with large objects like image files. 
+* The database must be configured to work with certain Java objects, like Calendar or GregorianCalendar, that don't get serialized properly. The following line must be added to the database constructor. For [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java), it is the getDataStore() function that must be modified. 
+`			config.common().objectClass(YOUR_CLASS_HERE.class).callConstructor(true);
+`
