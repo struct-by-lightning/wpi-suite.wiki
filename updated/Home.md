@@ -16,6 +16,9 @@ Policy details regarding the future direction of the project
 [[Janeway Architecture]]
   A more detailed look at the design of the desktop client, Janeway.
 
+[[Networking with janeway]] 
+ An overview of everything related to the Network.
+
 ## Development
 For everything related to WPISuite development follow the link to the development page below.
 
