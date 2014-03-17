@@ -13,16 +13,12 @@ The Network class is a singleton class designed to allow Janeway modules to easi
 The NetworkConfiguration class stores information on how Requests should be made. Each instance of NetworkConfiguration stores the URL to the WPISuite API, a set of default request headers, and a set of RequestObservers. Request headers in a NetworkConfiguration, such as cookies, will be sent to the server by any Request using that NetworkConfiguration.
 
 ###<a name='HTTP' />HTTP Requests and Addressing in WPI Suite
-The 
+~~ UNDER CONSTRUCTION ~~
 
 Say there was a module called PostBoard, and it has a model class called PostBoardMessage. In order to save a PostBoardMessage in the core, a client would send a PUT HTTP request to the URL _postboard/postboardmessage_ with the body of the request containing the message to save in JSON form. To retrieve all of the messages that have been saved, the client would issue a GET request to the url _postboard/postboardmessage_ and they would get back a response whose body contains an array of PostBoardMessage in JSON form. To retrieve a specific message, a GET request can be made to _postboard/postboardmessage/id_ where id is an identifier of the particular message to retrieve.
 
 
-
-
 See [[Advanced API]] for instructions on addressing and using the advanced functions in the Entity Managers.
-
-
 
 ###<a name='request' /> The Request Class
 The Request class is used for setting up and initiating a request to the server. By default, all Requests are made asynchronously. This means that Janeway will continue to operate and accept input from the user while the Request is made. A request will be sent to the server after the send method is called.
