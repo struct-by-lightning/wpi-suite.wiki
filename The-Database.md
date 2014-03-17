@@ -5,37 +5,38 @@ Many of the implementations have two options, one with a project and one without
 
 ## **Implementation**
 The function prototypes for the data methods are:
- public <T> boolean save(T aModel);
 
- public <T> boolean save(T aModel, Project aProject);
+`public <T> boolean save(T aModel);`
 
- public List<Model> retrieve(final Class anObjectQueried, String aFieldName,  final Object theGivenValue) throws WPISuiteException;
+`public <T> boolean save(T aModel, Project aProject);`
 
- public List<Model> retrieve(final Class anObjectQueried, String aFieldName, final Object theGivenValue, final Project theProject) throws WPISuiteException;
+`public List<Model> retrieve(final Class anObjectQueried, String aFieldName,  final Object theGivenValue) throws WPISuiteException;`
 
- public <T> T delete(T aTNG);
+`public List<Model> retrieve(final Class anObjectQueried, String aFieldName, final Object theGivenValue, final Project theProject) throws WPISuiteException;`
+
+`public <T> T delete(T aTNG);`
+
+`public void update(final Class anObjectToBeModified, String fieldName, Object uniqueID, String changeField, Object changeValue) throws WPISuiteException;`
+
+`public <T> List<T> retrieveAll(T aSample);`
+
+`public <T> List<Model> retrieveAll(T aSample, Project aProject);`	
+
+`public <T> List<T> deleteAll(T aSample);`
+
+`public <T> List<Model> deleteAll(T aSample, Project aProject);`
+
+`public List<Model> andRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;`
+
+`public List<Model> andRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList, Project aProject) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;`
+
+`public List<Model> orRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList) throws WPISuiteException, IllegalAccessException, InvocationTargetException;`
+
+`public List<Model> orRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList, Project aProject) throws WPISuiteException, IllegalAccessException, InvocationTargetException;`
+
+`public List<Model> complexRetrieve(final Class andanObjectQueried, String[] andFieldNameList, final List<Object> andGivenValueList, final Class orAnObjectQueried, String[] orFieldNameList, final List<Object> orGivenValueList) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;`
 	
- public void update(final Class anObjectToBeModified, String fieldName, Object uniqueID, String changeField, Object changeValue) throws WPISuiteException;
-	
- public <T> List<T> retrieveAll(T aSample);
-
- public <T> List<Model> retrieveAll(T aSample, Project aProject);
-	
- public <T> List<T> deleteAll(T aSample);
-	
- public <T> List<Model> deleteAll(T aSample, Project aProject);
-	
- public List<Model> andRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;
-
- public List<Model> andRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList, Project aProject) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;
-
- public List<Model> orRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList) throws WPISuiteException, IllegalAccessException, InvocationTargetException;
-
- public List<Model> orRetrieve(final Class anObjectQueried, String[] aFieldNameList, final List<Object> theGivenValueList, Project aProject) throws WPISuiteException, IllegalAccessException, InvocationTargetException;
-
- public List<Model> complexRetrieve(final Class andanObjectQueried, String[] andFieldNameList, final List<Object> andGivenValueList, final Class orAnObjectQueried, String[] orFieldNameList, final List<Object> orGivenValueList) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;
-	
- public List<Model> complexRetrieve(final Class andanObjectQueried, String[] andFieldNameList, final List<Object> andGivenValueList, final Class orAnObjectQueried, String[] orFieldNameList, final List<Object> orGivenValueList, Project aProject) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;
+`public List<Model> complexRetrieve(final Class andanObjectQueried, String[] andFieldNameList, final List<Object> andGivenValueList, final Class orAnObjectQueried, String[] orFieldNameList, final List<Object> orGivenValueList, Project aProject) throws WPISuiteException, IllegalArgumentException, IllegalAccessException, InvocationTargetException;`
 
 
 The implementation of these methods is specific to each data.  The db4o usage is explained below.
