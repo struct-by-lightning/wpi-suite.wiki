@@ -41,3 +41,7 @@ This page contains all of the information you need to get started developing for
 
 [[WPISuite Troubleshooting & FAQ]]
   Find answers to troubleshoot issues and find solutions to common questions.
+
+[[Janeway FAQ]] Frequently asked questions about Janeway.
+
+[[What to try if the Core breaks]].
