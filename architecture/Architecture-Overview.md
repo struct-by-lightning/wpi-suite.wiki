@@ -60,7 +60,7 @@ The method headers are located in the [EntityManager interface](https://github.c
 For implementing new Entity Managers, there is an [AbstractEntityManager](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/AbstractEntityManager.java) to start with. The [[Advanced-API]] page explains the usage of the available advanced methods from the Entity Manager interface.
 
 ### <a name='database' />Database
-There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java). [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into [Entity Managers](#entity_managers) upon initialization of the Core.
+There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java). [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into [Entity Managers](#entity_managers) upon initialization of the Core. [[The Database|Databse Overview]] offers an in depth explanation of each of the method types and some db4o specific characteristics.
 
 **Known Issues:**
 * The database is not configured to work with large objects like image files. 
