@@ -1,3 +1,6 @@
+See [[Networking with janeway]] for a more full description of the WPI Suite Network.
+
+
 The Janeway client (which contains the client-side pieces of your modules) communicates with the core using HTTP. The core provides a [RESTful API](http://en.wikipedia.org/wiki/Representational_state_transfer) that clients can access. The basics of the WPISuite API are as follows:
 
 Say there was a module called PostBoard, and it has a model class called PostBoardMessage. In order to save a PostBoardMessage in the core, a client would send a PUT HTTP request to the URL _/API/postboard/postboardmessage_ with the body of the request containing the message to save in JSON form. To retrieve all of the messages that have been saved, the client would issue a GET request to the url _/API/postboard/postboardmessage_ and they would get back a response whose body contains an array of PostBoardMessage in JSON form. To retrieve a specific message, a GET request can be made to _/API/postboard/postboardmessage/id_ where id is an identifier of the particular message to retrieve.
