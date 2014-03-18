@@ -27,12 +27,12 @@ We are going to create a simple module for WPISuite as a demonstration. The modu
 
 _Side note:_ When starting a new module, it is a good idea to create a new git branch, for this example we'll name it dev-postboard. For more information on repository best practices see the [[Repository Guidelines]].
 
-# <a id='s1' />Create and Configure an Eclipse Project
+# <a name='s1' />Create and Configure an Eclipse Project
 The project for our module is pretty simple to create. You start by adding a normal Java project. There are a few modifications to make the project build with the rest of the core, but that is about it.
 
 Follow the steps on the [[Creating a New Module Project]] page to get started. Make sure to replace all instances of _ModuleName_ with the name of the new module we are creating, PostBoard. Skip the last two steps regarding the manifest.txt and modules.conf file, you will be walked through that process later on in this guide.
 
-# <a id='s2' />Implementing a Module
+# <a name='s2' />Implementing a Module
 Now that we have a project set up for the PostBoard modulue, we need to start implementing it. The only requirement of WPISuite modules is that they implement the IJanewayModule interface.
 
 1. Using Eclipse's new class wizard, add a class called `PostBoard` that implements `IJanewayModule`. Put it in the `edu.wpi.cs.wpisuitetng.modules.PostBoard` package.
@@ -40,7 +40,7 @@ Now that we have a project set up for the PostBoard modulue, we need to start im
 
 Your module should have built without errors at this point. If there are errors related to dependencies, verify that your build.xml and dependencies.xml files were modified correctly.
 
-## <a id='s2-1' />Get Your Module to load in the Janeway client
+## <a name='s2-1' />Get Your Module to load in the Janeway client
 For this step, we'll add the bare minimum to your PostBoard class to allow it to be loaded by Janeway. We'll also add a manifest.txt file to your project so that Janeway knows which class to load for your module.
 
 Modify PostBoard.java:
@@ -81,7 +81,7 @@ module_class edu.wpi.cs.wpisuitetng.modules.PostBoard.PostBoard
 
 Now you can build the workspace, restart the core, and run Janeway. When you run Janeway you will not see anything to indicate your module exists, but the Janeway console output should indicate that your module was loaded. If it was not, make sure the full name of your module class (including the package) matches the name provided in your manifest.txt file.
 
-## <a id='s2-2' />Add an Empty Tab to your Module
+## <a name='s2-2' />Add an Empty Tab to your Module
 Now that the PostBoard module is being loaded by Janeway, we would like to add a tab so that the module can display a GUI in Janeway. To do so, we're going to add a simple tab with some placeholder text.
 
 Modify your constructor so that it looks like this:
@@ -117,7 +117,7 @@ Lastly, we construct a new tab of type JanewayTabModel and pass it the name of t
 
 If you build your workspace and restart the core and Janeway, you should see a new tab in Janeway called _PostBoard_. On this tab, you should see a blue toolbar area and a green main content area.
 
-## <a id='s2-3' />Improving the Main Content Panel
+## <a name='s2-3' />Improving the Main Content Panel
 Now we want to add some GUI components to our main panel. For the PostBoard module, they consist of a listbox, a textfield, and a submit button.
 
 Add a class called BoardPanel in a view package under your main PostBoard package. The class should extend JPanel. The class will have three fields, a JList, a JTextField, and a JButton.
@@ -251,7 +251,7 @@ MainView mainPanel = new MainView();
 
 Now, if you rebuild your workspace and restart the core and Janeway, you should see your three GUI components on the PostBoard tab.
 
-## <a id='s2-4' />Add a Button to the Toolbar
+## <a name='s2-4' />Add a Button to the Toolbar
 To add a button to the toolbar for our PostBoard tab, we need to provide a ToolbarView class that extends JToolBar. This ToolbarView, like MainView, will contain and arrange all subpanels that are part of the toolbar for this module. The MainView class looks like this:
 
 ```java
@@ -333,7 +333,7 @@ Then, modify the line that constructs tab1 so that it passes toolbarView to the 
 
 If you build your workspace and restart everything, you should now see a PostBoard tab that has a toolbar and a main area. The toolbar contains a refresh button and the main area contains the list box to hold messages, a text field for entering new messages, and a submit button for submitting messages.
 
-## <a id='s2-5' />Add Models to Hold the Contents of the PostBoard
+## <a name='s2-5' />Add Models to Hold the Contents of the PostBoard
 The data that must be saved for this module is the messages on the PostBoard. We are going to assume that messages include a String message and a datestamp of type Date. The model for a message is contained in the file [PostBoardMessage.java](code-samples/PostBoardMessage.java). The class implements the Model interface. This interface is provided by the core, and all models that will be sent to the core must implement this interface.
 
 Two methods that you should take note of are `toJSON()` and `fromJSON()`. The former converts the PostBoardMessage object into a JSON string while the latter converts a JSON string back into a PostBoardMessage. [JSON](http://www.json.org/) is a method for converting Objects into strings so they can be sent in text form (usually via HTTP). In WPISuite, the [Gson](http://code.google.com/p/google-gson/) library is used to parse objects into JSON strings. These methods are required because they will be used when we start exchanging `PostBoardMessages` with the server.
@@ -396,7 +396,7 @@ public BoardPanel(PostBoardModel boardModel) {
 	...
 ```
 
-## <a id='s2-6' />Make an AddMessageController
+## <a name='s2-6' />Make an AddMessageController
 Now, we need a controller to handle adding messages to the PostBoardModel when the user clicks the _Submit_ button. This controller is very simple. When the button is clicked, it grabs the message from the text field, adds the message to the `PostBoardModel` by calling `addMessage(String newMessage)`, and then clears the text field so the next message can be entered.
 
 ```java
@@ -464,12 +464,12 @@ In order to begin using this new controller, we need to add it as an `ActionList
 btnSubmit.addActionListener(new AddMessageController(lstBoardModel, this));
 ```
 
-## <a id='s2-7' />Saving PostBoardMessages to the Core
+## <a name='s2-7' />Saving PostBoardMessages to the Core
 At this point, you have a version of PostBoard that runs on your computer. Each time you run it, you get a clean PostBoard. You can add messages to it, but they're gone when you restart the application, and others cannot open their copy of the PostBoard application and view them. We're going to fix this by saving messages in the WPISuite core, and then retrieving them to display them in the PostBoard client.
 
 Before proceeding, you should read the [[Core & Client Communication Overview]] to gain some background knowledge on communicating with the core.
 
-### <a id='s2-7-1' />Creating an _EntityManager_
+### <a name='s2-7-1' />Creating an _EntityManager_
 To allow our PostBoard module to save message in the core we must provide an entity manager for PostBoardMessages. The first step is to create a class that implements the _EntityManager_ interface. Each EntityManager is responsible for all requests involving one Model class. The core automatically forwards all requests to the EntityManager. An EntityManager implements the generic `EntityManager<T>` interface.
 
 We will start by creating a new class with the following signature:
@@ -579,7 +579,7 @@ map.put("postboard" + "postboardmessage", new PostBoardEntityManager(data));
 
 The first argument is the concatenation of the name of the module and the name of the model this _EntityManager_ is responsible for, the second argument is a new PostBoardEntityManager. The core is now all set to handle requests for the PostBoard model!
 
-### <a id='s2-7-2' />Modify AddMessageController to Send Requests
+### <a name='s2-7-2' />Modify AddMessageController to Send Requests
 Now that we have EntityManager all set to receive PostBoardMessage objects, we need to start sending it messages whenever they are created by the user in the PostBoard GUI. To do this we will modify the existing AddMessageController so that it also sends a PUT request to the core containing the new message.
 
 In the AddMessageController, remove the line `model.addMessage(message)` which adds messages to the model. Since we will be sending message to the core, we do not want to add them to the model until we are sure they have been saved.
@@ -614,7 +614,7 @@ public void addMessageToModel(PostBoardMessage message) {
 
 At this point there will be an error in the controller, because AddMessageRequestObserver does not exist yet. Proceed to the next section to create it.
 
-### <a id='s2-7-3' />Create the AddMessageRequestObserver observer
+### <a name='s2-7-3' />Create the AddMessageRequestObserver observer
 A RequestObserver is an observer, in other words it "watches" the network request to see when it changes and then takes action based on the change. When a request fails or succeeds, it notifies its observers by calling methods. For a RequestObserver, these methods are `responseSuccess(IRequest)`, `responseError(IRequest)`, and `fail(IRequest, Exception)`. In the AddMessageRequestObserver, we need to implement these methods to take action, particularly when a successful response is received to our request to add a message.
 
 The signature for this class is as follows:
@@ -665,10 +665,10 @@ public void fail(IRequest iReq, Exception exception) {
 
 At this point you should be able to save message in the core. You can confirm this by looking at the console output from the core and ensuring your message are being saved when you hit the Save button in the GUI. The next section deals with retrieving message from the core.
 
-## <a id='s2-8' />Retrieving PostBoardMessages from the core
+## <a name='s2-8' />Retrieving PostBoardMessages from the core
 In order to retrieve messages from the core, we need two more classes, a controller to generate the request and an observer to handle the response. For this module, we will simply be retrieving all messages stored in the core each time a request is sent. The Refresh button on the toolbar will trigger the controller.
 
-### <a id='s2-8-1' />Create the GetMessagesController controller
+### <a name='s2-8-1' />Create the GetMessagesController controller
 The controller will be named GetMessagesController with the following signature:
 
 ```java
@@ -711,7 +711,7 @@ public void receivedMessages(PostBoardMessage[] messages) {
 }
 ```
 
-### <a id='s2-8-2' />Create the GetMessagesRequestObserver observer
+### <a name='s2-8-2' />Create the GetMessagesRequestObserver observer
 This observer will be called when responses are received to the requests generated by the GetMessagesContoller. It will be responsible from parsing the JSON array of messages from the response body into an array of PostBoardMessage objects. This observer must also implement the RequestObserver interface. The constructor should also take the GetMessagesController as a parameter so that the `receivedMessages()` method can be called.
 
 ```java
@@ -762,7 +762,7 @@ If an error occurs while retrieving the messages, we will simply put a single me
 
 The last step to enable retrieving messages is to add the GetMessagesController as an actionListener to the refresh button on the ToolbarPanel.
 
-# <a id='s3' />Refactoring
+# <a name='s3' />Refactoring
 After developing the module, it became apparent that both the views and the controllers would need access to the PostBoardModel. So we will modify the ToolbarView and MainView constructors so that they have one parameter of type PostBoardModel.
 
 The ToolbarPanel class, contained in ToolbarView, also needs access to the model so we add a parameter to the ToolbarPanel constructor as well. This enables us to construct the GetMessagesController inside the ToolbarPanel constructor. The modified constructor looks like this:
@@ -799,7 +799,7 @@ public BoardPanel(PostBoardModel boardModel) {
 
 Some code in the constructor is not included, but the important part where we construct the AddMessageController is shown. The AddMessageController constructor requires the PostBoardModel which is provided, as well as a reference to the view containing the new message field, which is represented by "this".
 
-# <a id='s4' />Finishing Up
+# <a name='s4' />Finishing Up
 At this point your PostBoard module should be fully operational. Feel free to play around and add functionality. Try extending the module to support displaying a user's name next to each message that is posted.
 
 The most recent code for the module can be found in the WPISuite repository, on the [dev-postboard](https://github.com/fracture91/wpi-suite-tng/tree/dev-postboard) branch.
