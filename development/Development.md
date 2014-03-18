@@ -20,6 +20,16 @@ This page contains all of the information you need to get started developing for
 [[Repository Guidelines]]
   Rules to follow if you want to contribute to the project.
 
+# Architecture
+[[Architecture Overview]]
+  An overview of the architecture of WPI Suite, including high-level architecture diagrams and an explanation of the interaction between the various pieces of the system.
+
+[[Janeway Architecture]]
+  A more detailed look at the design of the desktop client, Janeway.
+
+[[Networking with janeway]] 
+ An overview of everything related to the Network.
+
 # Tutorials
 
 [[Step by Step Guide to Creating a Module]]
