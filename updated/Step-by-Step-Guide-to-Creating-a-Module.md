@@ -1,6 +1,6 @@
 This guide is intended to get you off the ground quickly. It will walk you through creating a very simple module from the beginning. This includes: obtaining a copy of the repository, setting up your development environment, building the entire project, running WPISuite on your local machine, and finally implementing a simple module. The module is called **PostBoard**, and it is basically a message board where anyone can submit a message. The message board is visible to all and anonymous.
 
-If you like, you can [download the code](code-samples/PostBoard.zip) for the entire PostBoard module. The most recent code is also available in the WPISuite repository on GitHub. Just checkout the [dev-postboard](https://github.com/fracture91/wpi-suite-tng/tree/dev-postboard) branch.
+If you like, you can [download the code](code-samples/PostBoard.zip) for the entire PostBoard module. The most recent code is also available in the WPISuite repository on GitHub. Just checkout the [dev-postboard](https://github.com/WPI-Suite/wpi-suite/tree/dev/PostBoard) branch.
 
 # Table of Contents
 * [Create and Configure an Eclipse Project](#s1)
