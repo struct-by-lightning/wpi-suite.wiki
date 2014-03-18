@@ -121,4 +121,4 @@ You should now see the projects in your workspace.
 [[Building WPI Suite]]
 
 # <a id='s9' />Run WPISuite locally
-[[Running WPI Suite TNG Locally]]
+[[Running WPI Suite Locally]]
