@@ -11,7 +11,7 @@ This page contains all of the information you need to get started developing for
 [[Build System]]
   Learn about how the build system works with Eclipse and Ant
 
-[[Running WPI Suite TNG Locally]]
+[[Running WPI Suite Locally]]
   These instructions explain how to run WPISuite on your own local Tomcat server. Make sure you have followed the instructions for building WPI Suite before attempting.
 
 [[Project Layout]]
