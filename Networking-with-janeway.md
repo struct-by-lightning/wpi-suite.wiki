@@ -15,7 +15,7 @@ The NetworkConfiguration class stores information on how [Requests](#request) sh
 ###<a name='HTTP' />HTTP Requests and Addressing in WPI Suite
 WPI Suite uses HTTP requests and an addressing system to send those HTTP requests to the right places in the Core. The four HTTP requests used are; PUT, GET, DELETE, and POST for putting new Models, getting Models, deleting Models, and updating updating Models respectively. The address of each Entity Manager is a string of the form `module/model`, where _module_ and _model_ correspond to the Model you want and the module it is a part of. Each [Entity Manager](https://github.com/WPI-Suite/wpi-suite/wiki/Architecture-Overview#entity_managers) should only work with one type of Model. These addresses won't work unless you [[register your Entity Manager in the Manager Layer|Adding a Model (Data Entity)]]. 
 
-To differentiate between functions like `getEntity` and `getAll` in the [Entity Manager](https://github.com/WPI-Suite/wpi-suite/wiki/Architecture-Overview#entity_managers), simply append `/id`, where id is the unique identifier of the object you want, to the end of the address. This extra component of the address will cause `getEntity` to be used instead of `getAll` because only one has an argument that needs to be passed in. This [example](#example) shows how to put the address and the HTTP request into a Request. The table below shows the mapping between addresses, HTTP requests and Entity Manager methods as well as noting whether or not the [Requests](#request) should have a body. 
+To differentiate between functions like `getEntity` and `getAll` in the [Entity Manager](https://github.com/WPI-Suite/wpi-suite/wiki/Architecture-Overview#entity_managers), simply append `/id` to the address string, where id is the unique identifier of the object you want. The new form of the address will be `module/model/id`, where `/id` is optional. This extra component of the address will cause `getEntity` to be used instead of `getAll` because only one has an argument that needs to be passed in. This [example](#example) shows how to put the address and the HTTP request into a Request. The table below shows the mapping between addresses, HTTP requests and Entity Manager methods as well as noting whether or not the [Requests](#request) should have a body. 
 
 <table style="width:300px">
 <tr>
@@ -69,13 +69,10 @@ To differentiate between functions like `getEntity` and `getAll` in the [Entity 
 </tr>
 </table>
 
-
 See [[Advanced API]] for instructions on addressing and using the advanced functions in the Entity Managers.
 
 ###<a name='request' /> The Request Class
 The Request class is used for setting up and initiating a request to the server. By default, all Requests are made asynchronously. This means that Janeway will continue to operate and accept input from the user while the Request is made. A request will be sent to the server after the send method is called.
-
-Say there was a module called PostBoard, and it has a model class called PostBoardMessage. In order to save a PostBoardMessage in the core, a client would send a PUT HTTP request to the URL _postboard/postboardmessage_ with the body of the request containing the message to save in JSON form. To retrieve all of the messages that have been saved, the client would issue a GET request to the url _postboard/postboardmessage_ and they would get back a response whose body contains an array of PostBoardMessage in JSON form. To retrieve a specific message, a GET request can be made to _postboard/postboardmessage/id_ where id is an identifier of the particular message to retrieve.
 
 The Janeway Network library makes it easy to send GET and PUT requests (along with most other types of HTTP request). To save a PostBoardMessage in the core you can use the Network library like this:
 <a name='example' /> 
