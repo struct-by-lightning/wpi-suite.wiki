@@ -41,10 +41,12 @@ Follow the directions at the link for your platform below:
 [Windows](https://help.github.com/articles/generating-ssh-keys#platform-windows)  
 [Mac](https://help.github.com/articles/generating-ssh-keys#platform-mac)
 ##
-### Set Up Remote
-Now you need to set up a remote.  A remote is, at its root, a name that git understands that is mapped to a specific repository.  This lets you push, pull, and use just about every other GitHub command.
+### Forking the Team Repository
+Now you need to fork the team repository to your own github account, an clone that repository to your computer.
 
-First you need to login to your GitHub account in a web browser and navigate to the [struct-by-lightning/wpi-suite](https://github.com/struct-by-lightning/wpi-suite) repository located on your account.  If it isn't located in your account, email the Release Engineer at ajthompson@wpi.edu with your GitHub account name to get added as a collaborator.
+First you need to login to your GitHub account in a web browser and navigate to the [struct-by-lightning/wpi-suite](https://github.com/struct-by-lightning/wpi-suite) repository located on your account.  If it isn't located in your account, email the Release Engineer at ajthompson@wpi.edu with your GitHub account name to get added as a collaborator.  Everyone is being given collaborator access, because changes to the wiki cannot be submitted via pull request.
+
+
 
 Then on the repository page, you will find a box on the right hand side of the page that looks something like this:
 
