@@ -62,12 +62,6 @@ For implementing new Entity Managers, there is an [AbstractEntityManager](https:
 ### <a name='database' />Database
 There is a database framework designed specifically for WPI Suite. The interface that outlines the methods for expected use of the database can be seen [here](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/database/Data.java). [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java) is a fully implemented database using db4o and will be passed into [Entity Managers](#entity_managers) upon initialization of the Core. [[The Database]] offers an in depth explanation of each of the method types and some db4o specific characteristics.
 
-**Known Issues:**
-* The database is not configured to work with large objects like image files. 
-* The database must be configured to work with certain Java objects, like Calendar or GregorianCalendar, that don't get serialized properly. The following line must be added to the database constructor. For [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java), it is the getDataStore() function that must be modified. 
-`			config.common().objectClass(YOUR_CLASS_HERE.class).callConstructor(true);
-`
-
 ### <a name='models' />Models
 Models are special objects that have been prepared for storage in the the WPI Suite [Database](#database). Their purpose is to hold real data and represent singular things. For example, a Note Model would be made so that every Note object would hold only one note. The [Model interface](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/Model.java) describes all of the methods necessary for a _Model_ to work with the WPI Suite Core. [AbstractModel](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/AbstractModel.java) has a few methods required to be able to be saved to the database already implemented. Example Models include the [Project class](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/core/models/Project.java) or the [PostBoardModel](https://github.com/WPI-Suite/wpi-suite/blob/dev/PostBoard/src/edu/wpi/cs/wpisuitetng/modules/postboard/model/PostBoardModel.java). [[Adding a Model (Data Entity)]] provides a tutorial on adding Models to your module.
 
