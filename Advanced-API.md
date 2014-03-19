@@ -1,14 +1,14 @@
-## **Introduction**
-The advanced API consists of three module defined methods that were purposefully left to be flexible.  The three methods are known as advancedGET, advancedPUT, and advancedPOST.
-
-## **Syntax**
+## **
 These methods can be accessed by sending the corresponding HTTP request to `/WPISuite/API/Advanced/module/model` where module and model correspond to the module and model you would like to access.
 
 For example, to access the advancedGET functionality of core users, you would send an HTTP GET request to
 `/WPISuite/API/Advanced/core/user`
 
 ## **Implementation**
-The function prototypes for the three advanced API methods are:
+The function prototypes for the three advanced Introduction**
+The advanced API consists of three module defined methods that were purposefully left to be flexible.  The three methods are known as advancedGET, advancedPUT, and advancedPOST.
+
+## **Syntax**API methods are:
 `public String advancedGet(Session s, String[] args) throws WPISuiteException;`
 `public String advancedPut(Session s, String[] args, String content) throws WPISuiteException;`
 `public String advancedPost(Session s, String string, String content) throws WPISuiteException;`
