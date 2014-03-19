@@ -148,3 +148,10 @@ the objects returned. aFieldName is an array of the string names of all the fiel
 Complex Retrieve is a combination of both AND retrieve and OR retrieve. The function works by running the AND retrieve on the ANDAnObjectQueried with the fields in andFieldNameList and the values in andGivenValueList. All objects returned from that will match the given fieldvalue to the given field name in order. 
 The function will run the OR retrieve on the orObject and will return all objects that match one of the givenValues to thefieldName in order. 
 The function then filters through the two returned lists to return only a list of the objects that appeared in both lists. 
+
+## Known Issues and Restrictions:
+* The database is not configured to work with large objects like image files. 
+* The database must be configured to work with certain Java objects, like Calendar or GregorianCalendar, that don't get serialized properly. The following line must be added to the database constructor. For [DataStore](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite/src/edu/wpi/cs/wpisuitetng/database/DataStore.java), it is the getDataStore() function that must be modified. 
+`			config.common().objectClass(YOUR_CLASS_HERE.class).callConstructor(true);
+`
+* Models with too many levels of nested objects will not work.
