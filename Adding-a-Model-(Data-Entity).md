@@ -10,7 +10,7 @@ Within the module's /models/ folder, create new class for your Model that implem
 ### Additional Notes:
 * The member variables of the Model class represent the attributes of the data you would like to persist in the database. 
 * Each model class should specify an attribute as the Model's 'unique identifier'. For example, the User Model has the 'username' field as its unique identifier attribute.
-* With the current [database|The Database] implementation, there are restrictions on what a Model can hold.
+* With the current [[database|The Database]] implementation, there are restrictions on what a Model can hold.
 
 ## 2. Create EntityManager for the Model
 Within the the module's /entityManager/ folder, create an implementation of the [EntityManager interface](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/EntityManager.java) interface for the Model. The generic fields for the EntityManager<T, C> correspond to the following: (T) Model Class, (C) Datatype of the Model's unique identifier field. Entity managers are [explained further here](https://github.com/WPI-Suite/wpi-suite/wiki/Architecture-Overview#entity_managers).
