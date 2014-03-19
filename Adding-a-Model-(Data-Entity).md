@@ -1,11 +1,9 @@
 **CURRENTLY IN DEVELOPMENT**
 
 # Model Overview
-In WPI Suite TNG, a _Model_ is a representation of database contents (or data from another persistent data source). Examples of _Model_ data might be: A Defect in the DefectTracker module, a Project in the Core module. _Models_ offers persistence and extensible functionality to the data layer.
+In WPI Suite TNG, a _Model_ is a representation of database contents (or data from another persistent data source). Examples of _Model_ data might be: A [Defect](#https://github.com/WPI-Suite/wpi-suite/blob/dev/DefectTracker/src/edu/wpi/cs/wpisuitetng/modules/defecttracker/models/Defect.java) in the DefectTracker module, a [Project](https://github.com/WPI-Suite/wpi-suite/blob/dev/Core/WPISuite-Interfaces/src/edu/wpi/cs/wpisuitetng/modules/core/models/Project.java) in the Core module. _Models_ offers persistence and extensible functionality to the data layer.
 
 The classes implementing each _Model_'s attributes live in _edu.wpisuitetng.modules.core.database_.
-
-For more implementation details and other information, visit the Model page [to be written].
 
 ***
 
