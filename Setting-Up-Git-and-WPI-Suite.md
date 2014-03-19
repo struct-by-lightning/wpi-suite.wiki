@@ -46,21 +46,17 @@ Now you need to fork the team repository to your own github account, an clone th
 
 First you need to login to your GitHub account in a web browser and navigate to the [struct-by-lightning/wpi-suite](https://github.com/struct-by-lightning/wpi-suite) repository located on your account.  If it isn't located in your account, email the Release Engineer at ajthompson@wpi.edu with your GitHub account name to get added as a collaborator.  Everyone is being given collaborator access, because changes to the wiki cannot be submitted via pull request.
 
-
-
-Then on the repository page, you will find a box on the right hand side of the page that looks something like this:
+Then you need to hit the fork button in the top right corner, and select your account as the target.  Once this is complete, head to your fork of the repository, where you will find a box on the right hand side of the page that looks something like this:
 
 ![GitHub SSH clone URL](http://imgur.com/RV5nMxT)
 
 If it says something other than __SSH__ in bold, click on the SSH link below the URL.
 
-Enter the following into terminal, replacing [remote name here] with the desired name, and [ssh address here] with the SSH URL from the repository page:
+Now you need to clone your version of the repository to your computer.  In terminal, navigate to the folder where you want the repository folder to be placed in, then enter the following into terminal, replacing [ssh address here] with the SSH URL from the repository page:
 ```
-$ git remote add [remote name here] [ssh address here]
+$ git clone [ssh address here]
 ```
-For example, you could enter the following:
-```
-$ git remote add wpi_suite git@github.com:struct-by-lightning/wpi-suite.git
-```
-This would assign the name wpi_suite to the repository's ssh address.
-### Set Up Local Repository
+This copies the repository on your account to the folder you were in, and sets up a remote called origin, that corresponds to the repository on your account.
+
+## Useful Git Commands
+[[Useful Git Commands]]
