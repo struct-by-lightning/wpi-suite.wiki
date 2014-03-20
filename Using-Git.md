@@ -66,3 +66,9 @@ $ git push origin display-numbers
 This will update the remote _display-numbers_ branch with the commit.
 ## Submitting a Pull Request
 So you've worked on the feature, and finally finished and bugtested it, and it works.  But how do you get this into the team repository?  The answer is a pull request.
+
+To submit a pull request, go to GitHub and navigate to your fork of WPI-Suite.  Then change the branch to the feature branch you want to get merged into the team repository.  There, hit the green button next to the branch select menu.
+
+This will take you to a page showing the pull requests.  Hit the big, green, "Create A Pull Request" button.  This brings you to a page where you can fill out the commit information.  Make sure to use the same commit style as outlined above!  Once you're finished detailing the commit, hit the submit button!
+
+Then a release engineer will take a look at the pull request, and it will be merged into the sbl-dev branch on the team repository.
