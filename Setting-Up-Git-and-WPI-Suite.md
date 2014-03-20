@@ -70,7 +70,7 @@ $ git merge upstream
 ```
 However, be careful with the upstream remote.  You should never push to it, only fetch. You should also only merge into your sbl-dev, and then if you need updated dev features in your feature branch, then you merge your sbl-dev into your own feature branch, which is covered in the next tutorial.
 ## Next Task
-Here are some resources to carry on from the end of this tutorial.
+Here are some resources to carry on from the end of this tutorial.  
 [[Using Git]]  
 [[Useful Git Commands]]  
 [[Project Structure]]
