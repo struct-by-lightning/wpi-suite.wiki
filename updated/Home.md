@@ -27,5 +27,14 @@ For everything related to WPISuite development follow the link to the developmen
 
 [[Development]]
 
+## Struct by Lightning Resources
+Here you will find any useful resources for the team.
+
+[[Setting up Git and WPI-Suite]]
+[[Useful Git Commands]]
+[[Project Structure]]
+
+Note: At some point these should be reorganized into an appropriate place in the 
+
 ## License
   [Eclipse Public License](http://www.eclipse.org/legal/epl-v10.html)
