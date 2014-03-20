@@ -1,5 +1,7 @@
 This tutorial will run you through everything you will have to do to add a new feature to the project.
 ## Creating a New Feature Branch
+Most of the time you shouldn't have to do this, as branches should be created within the team repository by the release engineer after notification of a need for a new feature branch by the process engineer.  But just in case you do need to create a new branch, such as to test out an idea without messing with the feature branch.
+
 The first step here is to navigate to the repository within terminal.  Following this, you need to create the new branch.  To do this, enter the following command into terminal:
 ```
 $ git branch new-feature-name parent-branch
