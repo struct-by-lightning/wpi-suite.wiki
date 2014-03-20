@@ -32,6 +32,7 @@ Here you will find any useful resources for the team.
 
 [[Setting up Git and WPI-Suite]]  
 [[Useful Git Commands]]  
+[[Making Pull Requests]]  
 [[Project Structure]]
 
 Note: At some point these should be reorganized into an appropriate place in the 
