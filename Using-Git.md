@@ -8,11 +8,15 @@ This creates a new branch named _new-feature-name_ that is a copy of _parent-bra
 ```
 $ git branch display-numbers sbl-dev
 ```
-## Modifying the branch
 Now, you need to switch to the new branch, in this case _display-numbers_.  You use the __checkout__ command for this.
 ```
 $ git checkout display-numbers
 ```
+However, this branch still only exists locally.  So now you need to push the branch to your remote repository, using the __push__ command.
+```
+$ git push origin display-numbers
+```
+## Modifying the branch
 Now you are ready to start modifying or creating files to add the feature!
 ## Committing and Pushing Changes
 So now you've gotten a portion of the new feature working, with all of its tests passing?  You should probably commit it.
@@ -30,4 +34,35 @@ The next step to commit is to actually make the commit, using the __commit__ com
 ```
 $ git commit
 ```
-This will open up an emacs file with which you should enter your commit message.  You 
+This will open up an emacs file with which you should enter your commit message.  You should follow this standard for commits, outlined by Linus Torvalds:
+```
+A good commit message looks like this:
+ 
+	Header line: explaining the commit in one line
+ 
+	Body of commit message is a few lines of text, explaining things
+	in more detail, possibly giving some background about the issue
+	being fixed, etc etc.
+ 
+	The body of the commit message can be several paragraphs, and
+	please do proper word-wrap and keep columns shorter than about
+	74 characters or so. That way "git log" will show things
+	nicely even when it's indented.
+ 
+	Reported-by: whoever-reported-it
+	Signed-off-by: Your Name <youremail@yourhost.com>
+ 
+where that header line really should be meaningful, and really should be
+just one line.  That header line is what is shown by tools like gitk and
+shortlog, and should summarize the change in one readable line of text,
+independently of the longer explanation.
+```
+Once you've written up the commit message, hit __CTRL-X__, followed by __Y__ to save the message, and then ENTER to exit and submit the commit.
+
+However, the commit only exists on your local repository. It needs to be pushed to the remote repository. You use the push command for this:
+```
+$ git push origin display-numbers
+```
+This will update the remote _display-numbers_ branch with the commit.
+## Submitting a Pull Request
+So you've worked on the feature, and finally finished and bugtested it, and it works.  But how do you get this into the team repository?  The answer is a pull request.
