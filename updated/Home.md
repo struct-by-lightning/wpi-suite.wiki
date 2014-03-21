@@ -10,6 +10,7 @@ Policy details regarding the future direction of the project
 [[Governance]]
 
 ## Architecture
+### Pre-existing Architecture
 [[Architecture Overview]]
   An overview of the architecture of WPI Suite, including high-level architecture diagrams and an explanation of the interaction between the various pieces of the system.
 
@@ -21,7 +22,7 @@ Policy details regarding the future direction of the project
 
 [[The Database]] 
  The current database implementation and how to use it.
-
+### Struct by Lightning Architecture
 ## Development
 For everything related to WPISuite development follow the link to the development page below.
 
