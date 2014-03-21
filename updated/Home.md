@@ -19,13 +19,6 @@ For everything related to WPISuite development follow the link to the developmen
 
 [[Development]]
 
-## Tutorials
-Here you will find any useful resources for the team.
-
-[[Setting up Git and WPI-Suite]]  
-[[Useful Git Commands]]  
-[[Using Git]]  
-
 ## Old Wiki Pages
 Here are old, currently unused wiki pages pending either modification or merger into the new, Struct by Lightning Wiki.
 
