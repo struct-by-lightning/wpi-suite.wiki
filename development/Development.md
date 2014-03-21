@@ -20,7 +20,8 @@ This page contains all of the information you need to get started developing for
 [[Repository Guidelines]]
   Rules to follow if you want to contribute to the project.
 
-# Architecture
+## Architecture
+### Pre-existing Architecture
 [[Architecture Overview]]
   An overview of the architecture of WPI Suite, including high-level architecture diagrams and an explanation of the interaction between the various pieces of the system.
 
@@ -32,6 +33,11 @@ This page contains all of the information you need to get started developing for
 
 [[The Database]] 
  The current database implementation and how to use it.
+
+### Struct by Lightning Architecture  
+
+[[Planning Poker Overview]]  
+  An overview of what Planning Poker is, and current plans on implementation.
 
 # Tutorials
 
