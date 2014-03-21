@@ -36,5 +36,14 @@ Here you will find any useful resources for the team.
 [[Useful Git Commands]]  
 [[Using Git]]  
 
+## Old Wiki Pages
+Here are old, currently unused wiki pages pending either modification or merger into the new, Struct by Lightning Wiki.
+ 
+[[Development]]  
+  And all of its sub-pages
+
+[[Old pages]]  
+  A repository of old pre-modification or merger pages for reference.
+
 ## License
   [Eclipse Public License](http://www.eclipse.org/legal/epl-v10.html)
