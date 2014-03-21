@@ -7,7 +7,7 @@ WPI Suite is a set of software tools that assist developers with project managem
 ## Governance
 Policy details regarding the future direction of the project
 
-[[Repository Guidelines]]  
+[[Repository Guidelines]]
   Guidelines for project structure, branching, and maintenance of the Struct-by-lightning fork.
 
 
