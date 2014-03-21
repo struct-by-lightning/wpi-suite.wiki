@@ -21,17 +21,6 @@ The sbl-dev branch should branch off the latest production release from the mast
 
 **Merges into the dev branch must follow the "Accepting Changes" rules on the [[Governance]] page.**
 
-## Team Branches (temporary)
-
-In order to facilitate cooperation during the MQP, each team will maintain a branch off of the dev branch.  These are dev-core and dev-exemplar for the Core team and Exemplar Module team respectively.  For each iteration, the teams will work on their own branches to fulfill requirements, pulling in changes from the other team's branch as necessary.  Teams can create their own feature branches named dev-core-feature-* or dev-exemplar-feature-*.
-
-At the end of an iteration, changes should be merged into dev as follows:
-
-1. The Exemplar team merges dev-core into dev-exemplar
-2. The Exemplar team ensures that tests run and the program is not broken
-3. The Exemplar team merges dev-exemplar into dev
-4. The Core team merges dev into dev-core at some later point
-
 ## Feature Branches
 
 Feature branches are used for the development of new functionality or fixing bugs. Feature branches branch off the dev branch. Once the feature has been implemented and is passing all unit tests, it can be merged back into the dev branch (see dev branch merging rules).
@@ -40,15 +29,11 @@ Feature branch names should be of the form feature-*
 
 # Pushing
 
-Those who have permission to push to the main repository on GitHub must follow the rules below.   The master, release, and dev branches must follow these rules strictly.   There is some leeway for branches farther away from master, but it is good practice to follow these rules anyway.
-
-Rules for pushing to the main repository:
-
-1. All commits must have an informative commit message in present tense (e.g. "Fix bug in comment editor that prevents adding line breaks")
-2. Changes within commits should be focused on a single task.  If you're fixing a bug in one file, don't change whitespace in some irrelevant file within the same commit.  This is distracting when reviewing commits.
-3. Lines should be 110 characters or shorter, except under extreme circumstances
+The keyword here is DON'T, unless you are the release engineer.  You all have the power to push to the team repository so that you can edit the wiki.  Don't abuse it by messing with the repository itself.
 
 # Coding Style
+
+# Process Engineer, update this to what you want
 
 We should look into using code pro for style management.
 
