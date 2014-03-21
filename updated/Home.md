@@ -7,6 +7,9 @@ WPI Suite is a set of software tools that assist developers with project managem
 ## Governance
 Policy details regarding the future direction of the project
 
+[[Governance]]
+  Information about the overarching decisions surrounding the project, as well as current team roles.
+
 [[Repository Guidelines]]
   Guidelines for project structure, branching, and maintenance of the Struct-by-lightning fork.
 
@@ -28,6 +31,10 @@ Here are old, currently unused wiki pages pending either modification or merger 
 
 [[Old Pages]]  
   A repository of old pre-modification or merger pages for reference.
+
+## Team Roster
+
+[[Team Roster]]
 
 ## License
   [Eclipse Public License](http://www.eclipse.org/legal/epl-v10.html)
