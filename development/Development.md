@@ -2,6 +2,16 @@ This page contains all of the information you need to get started developing for
 
 # Development Environment
 
+## Struct by Lightning Specific Tutorials
+
+[[Setting up Git and WPI-Suite]]
+  Setting up your own fork of the Struct by Lightning WPI-Suite.
+
+[[Using Git]]
+  Managing your own WPI-Suite fork.
+
+## General WPI-Suite Tutorials
+
 [[Setting Up Your Development Environment]]
   This guide provides detailed instructions on how to setup your computer to develop for WPISuite.
   
@@ -19,6 +29,11 @@ This page contains all of the information you need to get started developing for
 
 [[Repository Guidelines]]
   Rules to follow if you want to contribute to the project.
+
+## General Git Tutorials and Resources
+
+[[Useful Git Commands]]
+  A handful of git commands and shortcuts you will frequently use.
 
 ## Architecture
 ### Pre-existing Architecture
