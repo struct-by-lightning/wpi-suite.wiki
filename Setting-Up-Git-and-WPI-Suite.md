@@ -60,7 +60,7 @@ This copies the repository on your account to the folder you were in, and sets u
 ### Getting Updates From the Team Repository
 Now you need to set up a remote for the team repository, so you can merge updates the team into your own repository.  You do this with the __remote add__ command.  Enter the exact following code into terminal:
 ```
-$ git remote add --track sbl-dev upstream git://github.com/struct-by-lightning/wpi-suite.git
+$ git remote add upstream git://github.com/struct-by-lightning/wpi-suite.git
 ```
 Now you can get changes to the sbl-dev branch and merge them into your sbl-dev branch by entering the following:
 ```
