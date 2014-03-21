@@ -26,6 +26,9 @@ Policy details regarding the future direction of the project
 ## Development
 For everything related to WPISuite development follow the link to the development page below.
 
+[[Planning Poker Overview]]  
+  An overview of what Planning Poker is, and current plans on implementation.
+
 [[Development]]
 
 ## Struct by Lightning Resources
