@@ -40,7 +40,6 @@ Here you will find any useful resources for the team.
 Here are old, currently unused wiki pages pending either modification or merger into the new, Struct by Lightning Wiki.
  
 [[Development]]  
-  And all of its sub-pages
 
 [[Old pages]]  
   A repository of old pre-modification or merger pages for reference.
