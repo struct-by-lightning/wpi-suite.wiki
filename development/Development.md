@@ -36,7 +36,7 @@ This page contains all of the information you need to get started developing for
 
 ### Struct by Lightning Architecture  
 
-[[Planning Poker Overview]]  
+[[Planning Poker Overview]]
   An overview of what Planning Poker is, and current plans on implementation.
 
 # Tutorials
