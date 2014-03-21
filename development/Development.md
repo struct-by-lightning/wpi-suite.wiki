@@ -53,6 +53,20 @@ This page contains all of the information you need to get started developing for
 [[Running WPI Suite Locally]]
   These instructions explain how to run WPISuite on your own local Tomcat server. Make sure you have followed the instructions for building WPI Suite before attempting.
 
+[[Step by Step Guide to Creating a Module]]
+
+[[Adding a Module]]
+  This guide walks you through the process of developing a simple module from beginning to end. It is a good place to start if you want to develop your own module or just want to familiarize yourself with the WPISuite architecture.
+
+[[Networking with Janeway]]
+  This page describes how to add a shell module: the bare minimum classes required of WPISuite modules. If you're just starting out use the step by step guide above.
+
+[[Adding a Model (Data Entity)]]
+  Learn how to make network requests in the Janeway client using the built-in network library.
+
+[[Advanced API]]
+  This page describes how to add a new data model to a WPISuite module. It primarily focuses on where the model needs to be registered in the core.
+
 ### General Git Tutorials and Resources
 
 [[Useful Git Commands]]
