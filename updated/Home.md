@@ -23,16 +23,13 @@ Policy details regarding the future direction of the project
 
 [[The Database]] 
  The current database implementation and how to use it.
-### Struct by Lightning Architecture
+### Struct by Lightning Architecture  
+[[Planning Poker Overview]]  
+  An overview of what Planning Poker is, and current plans on implementation.
 ## Development
 For everything related to WPISuite development follow the link to the development page below.
 
-[[Planning Poker Overview]]  
-  An overview of what Planning Poker is, and current plans on implementation.
-
-[[Development]]
-
-## Struct by Lightning Resources
+## Tutorials
 Here you will find any useful resources for the team.
 
 [[Setting up Git and WPI-Suite]]  
