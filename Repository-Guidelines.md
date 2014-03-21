@@ -1,6 +1,6 @@
 # Introduction
 
-This project's repository will be hosted here on GitHub at https://github.com/WPI-Suite/wpi-suite. The repository is structured using the gitflow methodology. All contributors to this project are expected to follow the rules and best practices described below.
+This project's repository will be hosted here on GitHub at https://github.com/struct-by-lightning/wpi-suite. The repository is structured using the gitflow methodology. All contributors to this project are expected to follow the rules and best practices described below.
 
 # Structure
 
