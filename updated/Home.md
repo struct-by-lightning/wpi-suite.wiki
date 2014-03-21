@@ -36,7 +36,5 @@ Here you will find any useful resources for the team.
 [[Useful Git Commands]]  
 [[Using Git]]  
 
-Note: At some point these should be reorganized into an appropriate place in the 
-
 ## License
   [Eclipse Public License](http://www.eclipse.org/legal/epl-v10.html)
