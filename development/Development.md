@@ -53,14 +53,10 @@ This page contains all of the information you need to get started developing for
 [[Running WPI Suite Locally]]
   These instructions explain how to run WPISuite on your own local Tomcat server. Make sure you have followed the instructions for building WPI Suite before attempting.
 
-
-
 ### General Git Tutorials and Resources
 
 [[Useful Git Commands]]
   A handful of git commands and shortcuts you will frequently use.
-
-
 
 # FAQ
 
