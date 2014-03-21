@@ -41,7 +41,7 @@ Here are old, currently unused wiki pages pending either modification or merger 
  
 [[Development]]  
 
-[[Old pages]]  
+[[Old Pages]]  
   A repository of old pre-modification or merger pages for reference.
 
 ## License
