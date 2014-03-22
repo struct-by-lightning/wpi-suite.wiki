@@ -22,7 +22,7 @@ For everything related to WPISuite development follow the link to the developmen
 ## Old Wiki Pages
 Here are old, currently unused wiki pages pending either modification or merger into the new, Struct by Lightning Wiki.
 
-[[Old Pages]]  
+[[Old Pages]]
   A repository of old pre-modification or merger pages for reference.
 
 ## Team Roster
