@@ -29,6 +29,9 @@ This page contains all of the information you need to get started developing for
 [[Planning Poker Overview]]
   An overview of what Planning Poker is, and current plans on implementation.
 
+[[Planning Poker Database]]
+  A description of the planning poker database structure.
+
 # Tutorials
 
 ### Struct by Lightning Specific Tutorials
