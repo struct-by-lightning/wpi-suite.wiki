@@ -14,4 +14,5 @@
 |Austin Rose      |atrose@wpi.edu     |                 |(617) 460-1735|austintrose     |Project Manager 1       |
 |Ryan Killea      |rbkillea@wpi.edu   |                 |(650) 477-4117|ryanbaylorkillea|Release Engineer 3      |
 |                 |                   |                 |              |                |                        |
+|                 |                   |                 |              |                |                        |
 |Christina Aiello |cjaiello@wpi.edu   |                 |(978) 857-9570|                |Coach                   |
