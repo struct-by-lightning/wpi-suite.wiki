@@ -21,7 +21,7 @@ If you like, you can [download the code](code-samples/PostBoard.zip) for the ent
 * [Refactoring](#s3)
 * [Finishing Up](#s4)
 
-If you have not already, you should follow the steps for [[Forking the Repository]], [[Setting Up Your Development Environment]], and [[Running WPI Suite TNG Locally]].
+If you have not already, you should follow the steps for [[Forking the Repository]], [[Setting Up Your Development Environment]], and [[Running WPI Suite Locally]].
 
 We are going to create a simple module for WPISuite as a demonstration. The module is a post board. Basically, a place where people can write messages that are visible to everyone. The GUI consists of a JList (a listbox), a JTextField, and two JButtons. When the user types a message in the text field and clicks the submit button, it will be displayed in the listbox and sent to the core to be saved. When other users open this module, they will see all of the messages that have been posted. We'll start by creating and configuring a new Eclipse project for this module.
 
