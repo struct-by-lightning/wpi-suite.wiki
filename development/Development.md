@@ -75,6 +75,10 @@ This page contains all of the information you need to get started developing for
 [[Useful Git Commands]]
   A handful of git commands and shortcuts you will frequently use.
 
+## Documentation
+
+[[Comment conventions]]
+
 # FAQ
 
 [[WPISuite Troubleshooting & FAQ]]
