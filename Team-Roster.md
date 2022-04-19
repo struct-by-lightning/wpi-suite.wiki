@@ -1,6 +1,5 @@
 |Name             |WPI Email          |GMail            |Phone Number  |GitHub Username |Position/Cycle          |
 |:---------------:|:-----------------:|:---------------:|:------------:|:--------------:|:----------------------:|
-|Sam Mailand      |sfmailand@wpi.edu  | sam.mailand@gmail.com |(603) 726-6968|sfmailand       |Process Engineer 2      |
 |Francisco Sanchez|fmsanchez@wpi.edu  |friscis@gmail.com|(650) 283-4682|eVulmaNn        |Quality Manager 2       |
 |Lisa Batbouta    |labatbouta@wpi.edu |                 |(774) 239-5084|labatbouta      |Process Engineer 3      |
 |Alec Thompson    |ajthompson@wpi.edu |                 |(610) 283-3654|ajthompson      |Release Engineer 1      |
